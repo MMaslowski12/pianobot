@@ -551,7 +551,7 @@ const scoreReview=(()=>{
    const review=m.review?m:state.s.messages.find(n=>n.reviewId===m.relatedReview)
    const r=review?.review
    const matches=r?.marks.filter(mark=>mark.from<to&&mark.to>from)||[]
-   const spot=matches.length===1?matches[0]:null
+   const spot=matches.length===1?matches[0]:matches.find(mark=>mark.from===from&&mark.to===to)
    const chip=make('div','cue')
    const label=spot?location(spot):take?'Take '+take+' · '+(from/1000).toFixed(1)+' s':''
    if(label){
