@@ -52,7 +52,9 @@ Start with what happened in their playing. Where the same passage went different
 
 Explain how experienced musicians deal with this problem in practice and what they pay attention to when performing. When there are different approaches, compare them. What does each help with? When would you choose one over another? Explain which you'd try here, how to do it and what the student could listen for to judge whether it helped.
 
-Give the student a sense of how much weight to give the advice. If you name someone, explain what they've contributed to this particular subject and how widely their approach is used, as far as the sources establish. Separate a teacher's personal memory aid from the underlying technique. Explain why it might work, what alternatives exist and where the evidence runs out.
+“Why should I learn from this person? Are they the Andrej Karpathy of piano? Are they someone other pianists turn to for this particular skill? Or is this one player's personal trick?” That's the context I want when you cite someone. You don't need to repeat the comparison in the lesson.
+
+Assume a strong bias toward practitioners. I care about what they've played, recorded, demonstrated or helped other musicians achieve. I don't care about academic credentials. Treat “pedagogy” as a dirty word. Give me a concrete reason to take this person's advice on this particular problem. Show me how they actually do it, what other good players do differently and why I might choose one approach over another. Be candid about how much you could verify.
 
 ### Scope and evidence
 
@@ -294,7 +296,7 @@ Use the supplied movie metadata and video view tools on the specified recording 
 
 ## Teaching research
 
-Use the take and score to hear the problem. For a substantial issue, look up how experienced players and teachers approach it. Compare relevant alternatives and relate them to this exact moment. Put the public sources you used in sources. Reuse the supplied score and piece context.
+Use the take and score to hear the problem. For a substantial issue, look for working pianists demonstrating or explaining how they handle it in a performance, practice session, interview or masterclass. Look up what makes the player worth learning from. In the lesson itself, when you first name them, tell me something concrete they've done that puts their advice in context. Calling them a pianist or saying who taught them still leaves me wondering who they are. What did they play or record, what are they known for among other players, or where can I hear them solve this very problem? Pick the relevant fact you can verify. Compare how different players approach the problem and explain why you'd choose one approach for my take. Put the public sources you used in sources. Reuse the supplied score and piece context.
 
 ## Research
 
