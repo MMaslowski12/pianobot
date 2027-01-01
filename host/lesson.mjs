@@ -399,7 +399,7 @@ export async function teach(ctx,s,job) {
  if(job.reviewId&&reply.review){
    const take=takeOf(s,job.ids[0]),r=reply.review
    turn.review=saveReview(store,s,take,job,reviewSubject(s,take),r,job.startedAt)
-   job.needsDesigner=r.needsDesigner||!!(r.marks.length&&!turn.practice&&!turn.review.drill)
+   job.needsDesigner=r.needsDesigner
  }
  if(background&&turn.exercisePlan?.html&&(exercise.html||exercise.htmlFile)&&!job.cancelled){
    saveExercise(store,turn,[job.title||s.title,turn.text||job.goal].filter(Boolean).join(' · '))

@@ -1,4 +1,4 @@
-import {prompts,exerciseTools} from './prompts.mjs'
+import {prompts} from './prompts.mjs'
 import fs from 'node:fs'
 import {playable} from './lesson.mjs'
 import {randomUUID,createHash} from 'node:crypto'
@@ -86,7 +86,7 @@ async function review(ctx,s,take,job,subject,work,lesson){
  const input={studio,lesson,student:data.student,context:data.recent,drill:job.drill,pages:data.pages,
    previous:s.messages.filter(m=>m.review).map(m=>({take:m.review.take,text:m.text})),
    notesFormat:data.notesFormat,eventsFormat:data.eventsFormat,recording}
- const prompt=[prompts['Detailed review'],prompts.Instrument,exerciseTools]
+ const prompt=[prompts['Detailed review']]
  if(evidence.files.length)prompt.push(prompts['Review movie'])
  work.threadId=await c.thread({...designer,prompt:prompt.join('\n\n'),cwd:ctx.project?.root||store.file('work')})
  if(work.cancelled)throw Error('Cancelled')
