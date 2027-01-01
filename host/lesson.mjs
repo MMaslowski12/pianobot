@@ -90,7 +90,7 @@ export async function teach(ctx,s,job) {
  if(job.rerun)s={...s,thread:null,sent:[],carryHistory:false,observations:[],piece:job.piece,
    pages:s.pages.filter(page=>job.pages.includes(page.id)).map(page=>({...page}))}
  const base=job.streamVoice?voiceSchema:normalSchema
- const schema=job.reviewId?withReview(base):base
+ const schema=job.reviewId?withReview(base,ctx.availableTips):base
  if(!ctx.info?.models?.length)throw Error('Connect ChatGPT to review.')
  // A resumed model thread still contains images from previous turns. Move
  // the discussion across once without those attachments, and resend the score.

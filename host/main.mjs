@@ -142,10 +142,23 @@ async function handle(a){
     s.jobs=s.jobs.filter(j=>j.kind!=='choice')
     s.messages.forEach(m=>{m.choices=[]});break
  case 'randomTip':{
-    const tip=randomTip(db.get('tipTopics'),s.messages)
+    const tip=randomTip(db.get('tipTopics'),s.messages,e.availableTips)
+    if(!tip)return
     s.messages.push({id:randomUUID(),kind:'tip',chatId:a.chatId,ids:[],actions:[],...tip})
     break
  }
+ case 'learnTip':
+    if(!msg?.more)return
+    msg.text+='\n\n'+msg.more
+    delete msg.more
+    break
+ case 'dismissTip':
+    if(!msg?.tip)return
+    e.dismissedTips.add(msg.tip)
+    db.put('dismissedTips',[...e.dismissedTips])
+    if(e.draft)e.draft.index-=s.messages.slice(0,e.draft.index).filter(m=>m.tip===msg.tip).length
+    s.messages=s.messages.filter(m=>m.tip!==msg.tip)
+    break
  case 'choice':{
     const choice=msg?.choices?.[a.index]
     if(!choice)return

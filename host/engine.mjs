@@ -11,6 +11,7 @@ import {speech} from './voice.mjs'
 import {Player} from './player.mjs'
 import {buildWidget} from './builder.mjs'
 import {pianoProject} from './project.mjs'
+import {tips} from './tips.mjs'
 import {hasScore,designFile} from './designer.mjs'
 const mono=()=>Number(process.hrtime.bigint()/1000n)
 const idleLimitMs=30*60*1000
@@ -18,6 +19,7 @@ const verified=JSON.parse(fs.readFileSync(path.join(import.meta.dirname,'media-t
 export class Engine{
  constructor(root,send,offline=false){
   this.store=new Store(root);this.send=send;this.offline=offline
+  this.dismissedTips=new Set(this.store.get('dismissedTips'))
   this.project=pianoProject()
   this.c=new Codex(this.store.file('work'),this.project?.root);this.media=new Media()
   this.player=new Player(this.store,send,()=>this.update())
@@ -186,6 +188,7 @@ export class Engine{
  }
  submitted(model,count){if(this.player.current)this.player.current.submitted=true;this.s.cost[model]=(this.s.cost[model]||0)+count;this.update(true)}
  notice(text){this.send({type:'notice',text})}
+ get availableTips(){return Object.keys(tips).filter(topic=>!this.dismissedTips.has(topic))}
  update(save=false){
   if(this.closed)return
   const s=this.s
@@ -193,7 +196,7 @@ export class Engine{
   const reviewing=[s.inFlight,...(s.parallel||[]),...s.jobs].find(job=>job&&(job.kind==='auto'||job.kind==='manual'))?.ids.at(-1)
   const {messages,takes,pages,dir,state,title,id,drill,failed,gaps,cost,tokens,times,baseline,automatic}=s
   this.send({type:'state',s:{messages,takes,pages,dir,state,title,id,drill,reviewing,gaps,cost,tokens,times,baseline,automatic,failed:failed.length,elapsed:this.elapsed,queued:s.jobs.length,waitingForTake:!!this.current&&s.jobs[0]?.kind==='question'},
-   p:this.p,hw:this.hardware,info:this.info,quota:this.quota,nativeVideo:this.nativeVideo,clip:!!this.clip,
+   p:this.p,hw:this.hardware,info:this.info,quota:this.quota,nativeVideo:this.nativeVideo,clip:!!this.clip,noTips:!this.availableTips.length,
    lastScore:s.exerciseResults?.findLast(r=>r.attacks),
    work:this.work(),
    design:this.design&&{stage:this.design.stage,startedAt:this.design.startedAt},startedAt:this.busy?.startedAt,

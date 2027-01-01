@@ -171,6 +171,7 @@ function render(next){
  $('finish').classList.toggle('recording',!!state.record)
  $('stop').hidden=!state.playing&&!state.speaking&&!state.bpm
  $('back').hidden=!s.drill;$('back').title=s.drill
+ $('randomTip').disabled=!!state.noTips
  showStatus()
  $('cancel').hidden=!state.building
  $('pauseSound').hidden=!['say','play','example','count','film'].includes(state.playing);$('pauseSound').textContent=state.paused?'Resume':'Pause'
@@ -483,7 +484,7 @@ function reviewOptions(m,bar){
  bar.append(menu)
 }
 function messages(){
- const list=$('messages'),ms=state.s.messages,key=JSON.stringify([state.info?.models,!!state.design,state.draft?.id,state.draft?.opening?.length,state.speaking,!!state.record,$('feedback').hidden,ms.map(m=>[m.id,m.choices?.length,m.text?.length,m.waiting,m.started,!!m.proposal,m.review?.version,m.reviewError])])
+ const list=$('messages'),ms=state.s.messages,key=JSON.stringify([state.info?.models,state.noTips,!!state.design,state.draft?.id,state.draft?.opening?.length,state.speaking,!!state.record,$('feedback').hidden,ms.map(m=>[m.id,m.choices?.length,m.text?.length,m.waiting,m.started,!!m.proposal,m.review?.version,m.reviewError])])
  if(key===msgKey)return
  const scrollTop=list.scrollTop,pinned=list.scrollHeight-scrollTop-list.clientHeight<52
  const newTip=ms.at(-1)?.kind==='tip'&&list.lastElementChild?.messageId!==ms.at(-1).id
@@ -500,7 +501,7 @@ function messages(){
   const review=m.kind==='auto'||m.kind==='manual'
   const speaking=state.speaking===m.id
   const renderKey=JSON.stringify([m,speaking,i===ms.length-1,
-    !!(state.record&&(review||m.waiting||m.choices?.length)),
+    !!(state.record&&(review||m.waiting||m.choices?.length)),m.choices?.length&&state.noTips,
     review&&state.info?.models,m.proposal&&!!state.design,m.waiting&&($('feedback').hidden||earlyLesson()),
     (m.links||m.relatedReview)&&reviews])
   if(card.renderKey===renderKey)return
@@ -550,7 +551,10 @@ function messages(){
   }
   if(m.choices?.length&&!state.record&&(review||i===ms.length-1)){
     const options=make('div','actions')
-    m.choices.forEach((c,index)=>{if(c.intent!=='repeat')options.append(button(c.label,()=>send('choice',{id:m.id,index}),'choice'))})
+    m.choices.forEach((c,index)=>{
+      if(c.intent==='repeat'||c.intent==='tip'&&state.noTips)return
+      options.append(button(c.label,()=>send('choice',{id:m.id,index}),'choice'))
+    })
     el.append(options)
   }
   if(m.waiting){
@@ -570,6 +574,12 @@ function messages(){
     if(page){const img=make('img','photo');img.alt=page.title;img.src=media(page.file);el.prepend(img)}
   }
   if(m.user)return
+  if(m.tip){
+    const controls=make('div','actions')
+    if(m.more)controls.append(button('Learn more',()=>send('learnTip',{id:m.id}),'tipAction choice'))
+    controls.append(button('Dismiss',()=>send('dismissTip',{id:m.id}),'tipAction'))
+    el.append(controls)
+  }
   const meta=(m.ids||[]).map(id=>'Take '+id)
   if(variant)meta.push(m.model+' · '+m.effort)
   if(m.labels?.length)meta.push(m.labels.join(' · ')+' provided')
@@ -594,7 +604,7 @@ function messages(){
  if(state.draft?.text)showDraft(state.draft)
  // The message body holds playback and lesson actions. Live widgets are
  // siblings of the body and remain usable during a take.
- list.querySelectorAll('.message > div:first-child button:not(.source)').forEach(b=>b.disabled=!!state.record)
+ list.querySelectorAll('.message > div:first-child button:not(.source,.tipAction)').forEach(b=>b.disabled=!!state.record)
  list.scrollTop=pinned||newTip||(!state.record&&ms.at(-1)?.kind==='end')?list.scrollHeight:scrollTop
  if(focusLesson){
   const el=[...list.children].find(el=>el.dataset.lesson===focusLesson)

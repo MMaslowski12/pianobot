@@ -23,9 +23,9 @@ const schema=object({
 // A single structured answer can already drive the score and built-in grader.
 // Only custom grading or unresolved notation needs a separate design turn.
 const {scoreId,notation,anchors,marks}=schema.properties
-export const withReview=base=>object({...base.properties,review:object({
+export const withReview=(base,topics=Object.keys(tips))=>object({...base.properties,review:object({
  scoreId,notation,anchors,marks,
- tipTopics:list({type:'string',enum:Object.keys(tips)}),
+ ...(topics.length?{tipTopics:list({type:'string',enum:topics})}:{}),
  exercise:object({title:str,play:str,from:int,to:int,notation:str,reference:int,tolerance:num,timing:{type:'boolean'},bpm:num}),
  needsDesigner:{type:'boolean'}
 })})
