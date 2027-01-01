@@ -25,7 +25,7 @@ const schema=object({
 const {scoreId,notation,anchors,marks}=schema.properties
 export const withReview=(base,topics=Object.keys(tips))=>object({...base.properties,review:object({
  scoreId,notation,anchors,marks,
- ...(topics.length?{tipTopics:list({type:'string',enum:topics})}:{}),
+ ...(topics.length?{tipTopics:{...list({type:'string',enum:topics}),description:prompts['Random tips']}}:{}),
  exercise:object({title:str,play:str,from:int,to:int,notation:str,reference:int,tolerance:num,timing:{type:'boolean'},bpm:num}),
  needsDesigner:{type:'boolean'}
 })})
