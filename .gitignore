@@ -1,0 +1,26 @@
+.build/
+*.app
+.DS_Store
+node_modules/
+samples
+
+# Local practice exports and development notes
+/Take *.html
+/experiments/
+/ASTRA-STUDY.md
+/LATENCY.md
+/PROJECT.md
+/TODO.md
+/VALIDATION.md
+
+# Local device and provider experiments
+/test/audition.mjs
+/test/connect.mjs
+/test/delivery.mjs
+/test/desktop.mjs
+/test/estimate.mjs
+/test/live.mjs
+/test/opening.mjs
+/test/probe.mjs
+/test/rehearsal.mjs
+/test/voices.mjs

@@ -1,0 +1,3 @@
+const s={type:'string'},n={type:'number'},list=items=>({type:'array',items}),obj=properties=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false})
+export const schema=obj({text:s,notation:s,actions:list(obj({op:{type:'string',enum:['say','review','pause','play','time','touch','compose','film','click','count','metronome','widget','exercise','design','edit','artifact','inspect','build','prompt']},args:s})),choices:list(obj({label:s,intent:{type:'string',enum:['repeat','guide','answer','back']}})),drill:s,observation:s,profile:s,exercise:s,reference:s,evidence:list(obj({source:s,finding:s})),sources:list(obj({title:s,url:s})),transcript:s})
+export const voiceSchema=obj({opening:list(s),...schema.properties})

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "hold-meter",
+    "description": "Russian Folk Song, bars 5–7. Four-note lead-in and three sustained notes. Live hold bars, target and signed differences in seconds. Own pulse, 25% tolerance, automatic retries.",
+    "notation": "X:1\nT:Russian Folk Song — Own Tempo\nM:4/4\nL:1/4\n%%score { RH | LH }\nV:RH clef=treble name=\"RH\"\nV:LH clef=bass name=\"LH\"\nK:C\n[V:RH] \"^A\"!f![!1!C!3!E] [CE] [CE] [CE] | !2!D D !1!C C | z4 ||\nw: C+E C+E C+E C+E | D D C C |\n[V:LH] !3!A, A, A, A, | z4 | !2!B,2 !3!A,2 ||\nw: A A A A | | B A |\n[V:RH] \"^A\"[CE] [CE] [CE] [CE] | D D C C | z4 ||\nw: C+E C+E C+E C+E | D D C C |\n[V:LH] A, A, A, A, | z4 | B,2 A,2 ||\nw: A A A A | | B A |\n[V:RH] \"^B\"z3 !1!C | !2!D D !1!C C | z4 ||\nw: C | D D C C |\n[V:LH] !2!B,3 z | z4 | !2!B,2 !3!A,2 ||\nw: B | | B A |\n[V:RH] \"^B\"!p!z3 C | D D C C | z4 ||\nw: C | D D C C |\n[V:LH] !p!B,3 z | z4 | B,2 A,2 ||\nw: B | | B A |\n[V:RH] \"^A′\"!f![CE] [CE] [CE] [CE] | D D C C | z2 !3!E2 | z4 |]\nw: C+E C+E C+E C+E | D D C C | E |\n[V:LH] A, A, A, A, | z4 | !2!B,2 z2 | !3!A,4 |]\nw: A A A A | | B | A |",
+    "settings": {
+      "from": 5,
+      "to": 7,
+      "reference": 4,
+      "tolerance": 0.25,
+      "bpm": null
+    }
+  },
+  {
+    "id": "dynamics-pair",
+    "description": "Russian Folk Song, bars 1–3. Two passes. Plain chords, then four separate accents matched to the four plain chords. Grades f, mf, p by measure and each accent with 6-unit relative differences. Own pulse from four attacks, 25% timing and hold tolerance.",
+    "notation": "X:1\nT:Russian Folk Song — Dynamics and Accents\nM:4/4\nL:1/4\n%%score { RH | LH }\nV:RH clef=treble\nV:LH clef=bass\nK:C\n[V:RH] \"^1+3\"!f![CE] [CE] [CE] [CE] | !mf!!2!D D !1!C C | z4 |]\nw: C+E C+E C+E C+E | D D C C |\n[V:LH] !3!A, A, A, A, | z4 | !p!!2!B,2 !3!A,2 |]\nw: A A A A | | B A |",
+    "settings": {
+      "from": 1,
+      "to": 3,
+      "reference": 4,
+      "bpm": null,
+      "tolerance": 0.25,
+      "timing": true
+    }
+  }
+]

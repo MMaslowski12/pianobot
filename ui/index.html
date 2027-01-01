@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src lesson: data: blob: 'self'; media-src lesson: blob:; frame-src 'self' about:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Piano</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="review.css">
+</head><body>
+<header>
+<div class="brand"><svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor"><rect width="32" height="32" rx="8"/><path fill="#fffdf6" d="M6 7h3v11h2v7H6zm6 11h2V7h4v11h2v7h-8zm9 0h2V7h3v18h-5z"/></svg>Piano</div>
+<div id="title"></div><time id="time">00:00</time><span id="live"></span><div class="flex"></div>
+<select id="model" aria-label="Model" title="Model" hidden></select><select id="effort" title="Reasoning effort" aria-label="Reasoning effort" hidden></select><button id="usage" class="plain"></button><button id="history" class="icon" title="History" data-icon="history"></button><button id="settings" class="icon" title="Settings" data-icon="settings"></button>
+</header>
+<main>
+<section id="studio">
+ <div id="stage">
+  <div id="empty">
+   <svg viewBox="0 0 300 175" width="284" aria-hidden="true">
+    <defs>
+     <linearGradient id="paper"><stop stop-color="#fffef8"/><stop offset=".7" stop-color="#fffcf3"/><stop offset="1" stop-color="#e5dfd0"/></linearGradient>
+     <g id="lines" stroke="#807967" stroke-width=".72"><path d="M0 0h94M0 5h94M0 10h94M0 15h94M0 20h94"/><path d="M0 0v20m94 0V0"/></g>
+     <g id="note" fill="#3c4038" stroke="#3c4038"><ellipse rx="3.5" ry="2.1" transform="rotate(-20)"/><path d="M3 -1v-16" stroke-width="1.2"/></g>
+     <g id="leaf"><path fill="#d3cebc" d="M0 1Q-47 -13 -123 4v134Q-55 126 0 141Z"/><path fill="url(#paper)" d="M0 0Q-37 -19 -118 -2v135Q-36 118 0 137Z"/></g>
+    </defs>
+    <g transform="translate(150 19)">
+     <path d="M-131 9Q-76 -8 0 8Q67 -10 131 9V143Q57 131 0 148Q-71 133 -131 143Z" fill="#22594f"/>
+     <use href="#leaf"/><use href="#leaf" transform="scale(-1 1)"/>
+     <g transform="translate(-107 26) skewY(-2)"><use href="#lines"/><use href="#note" x="19" y="20"/><use href="#note" x="34" y="15"/><use href="#note" x="49" y="12"/><use href="#note" x="68" y="10"/><use href="#note" x="83" y="15"/><path d="M22 3l30 -8v3L22 6Z" fill="#3c4038"/><path d="M10 29q47 13 79 -4q-34 20 -79 4" fill="#38695f"/></g>
+     <g transform="translate(12 23) skewY(1)"><use href="#lines"/><use href="#note" x="12" y="12"/><use href="#note" x="28" y="15"/><use href="#note" x="42" y="18"/><use href="#note" x="60" y="12"/><use href="#note" x="78" y="7"/><path d="M31 -2l14 3v3L31 1Z" fill="#3c4038"/></g>
+     <g transform="translate(-107 79) skewY(-2)"><use href="#lines"/><use href="#note" x="14" y="10"/><use href="#note" x="33" y="15"/><use href="#note" x="51" y="12"/><use href="#note" x="72" y="18"/></g>
+     <g transform="translate(12 76) skewY(1)"><use href="#lines"/><use href="#note" x="12" y="8"/><use href="#note" x="27" y="13"/><use href="#note" x="42" y="18"/><use href="#note" x="57" y="13"/><use href="#note" x="81" y="20"/><path d="M15 -9l30 10v3L15 -6Z" fill="#3c4038"/><path d="M89 0v20" stroke="#3c4038" stroke-width="2"/></g>
+    </g>
+   </svg>
+   <button class="primary" id="show" data-icon="book">Show book</button>
+  </div>
+  <img hidden id="preview" alt="Camera"><img hidden id="score" alt="Book">
+  <div hidden id="reviewPage">
+   <div class="row" id="reviewHeader"><strong id="reviewTitle"></strong><div class="flex"></div>
+    <button id="reviewLoop" class="clip" hidden>Loop</button>
+    <button id="makeExercise" class="clip primary" hidden>Make an exercise</button>
+    <div id="reviewListen" class="row"></div>
+   </div>
+   <div class="row" id="reviewTransport"><time id="reviewAt"></time><input type="range" id="reviewSeek" aria-label="Seek in review" min="0" step="1" value="0"><time id="reviewEnd"></time></div>
+   <div id="reviewKeySpeed" hidden>Key speed · 1–127 · Higher means a faster strike, not a grade.</div>
+   <div id="reviewScroll"><div id="reviewMusic"></div></div>
+   <div id="reviewNote" hidden></div>
+  </div>
+  <div hidden id="exercisePage">
+   <div id="scoreTitle"></div>
+   <div id="sheet"><div id="staff"></div></div>
+   <div id="scoreFeedback"><output id="scoreResult"></output><span id="scoreTempo"></span></div>
+  </div>
+  <video hidden id="movie" playsinline preload="metadata"></video>
+  <canvas hidden id="roll"></canvas><canvas hidden id="overlay"></canvas>
+  <video id="demo" hidden playsinline></video>
+  <canvas id="passage" hidden aria-label="Piano playback"></canvas>
+  <div id="stageTools"><button id="changePhoto" data-icon="book" hidden>Change photo</button><button id="previewToggle" hidden></button><button id="swap" hidden>Live</button><button id="expand" class="icon" data-icon="expand" title="Expand" hidden></button></div>
+  <div id="transport" hidden>
+   <button class="icon" id="playTake" data-icon="play" title="Play"></button>
+   <button class="icon" id="prev" data-icon="prev" title="Previous frame"></button>
+   <button class="icon" id="next" data-icon="next" title="Next frame"></button>
+   <input type="range" id="seek" min="0" max="1" step=".001" value="0" aria-label="Seek">
+   <time id="position">0.0</time><select id="rate" aria-label="Speed"><option>1×</option><option>0.5×</option><option>0.25×</option></select>
+   <button class="icon" id="takeMore" title="Take options" data-icon="more"></button>
+  </div>
+  <div id="practice" hidden></div>
+  <div id="lessonReady" hidden role="dialog" aria-labelledby="readyTitle">
+   <h2 id="readyTitle">Lesson ready</h2>
+   <div class="row">
+    <button id="readyBack">Back</button>
+    <button id="hearLesson" data-icon="play">Hear it out</button>
+   </div>
+  </div>
+ </div>
+ <div class="row" id="takesRow">
+  <div id="views">
+   <button id="book" data-icon="book">Book</button>
+   <button id="cameraView" data-icon="camera">Camera</button>
+   <button id="reviewView" data-icon="review">Review</button>
+   <button id="exerciseView" data-icon="exercise">Exercise</button>
+  </div>
+  <button id="liveView" title="Show live camera" hidden><img id="liveFrame" alt="Live camera"></button><div id="takes"></div>
+ </div>
+ <div id="piano" aria-label="Incoming notes"></div>
+ <div class="row" id="hardware"><button class="plain" id="midi"></button><div class="flex"></div><div id="widgets"></div><button id="pianoSounds" class="plain" data-icon="keys">Piano sound</button><button id="camera" class="plain" data-icon="camera">Camera</button><button id="mic" class="plain" data-icon="mic">Mic</button></div>
+</section>
+<section id="lesson">
+ <div class="row" id="teacher"><div class="voice" data-icon="sound"></div><h1 id="teacherName">Teacher</h1><div class="flex"></div><button id="allChats" hidden>All messages</button><button id="back" hidden>Back to exercise</button></div>
+ <div id="messages"></div>
+ <div id="jobs"></div>
+ <div id="status" class="row"><span id="thinking"></span><div class="flex"></div><button id="retry" hidden>Retry</button><button id="cancel" hidden>Cancel</button><button id="pauseSound" hidden>Pause</button></div>
+ <form id="composer"><button type="button" class="icon" id="attach" title="Attach page" data-icon="attach"></button><textarea rows="1" id="ask" placeholder="Ask your teacher…" aria-label="Message"></textarea><button type="button" class="icon" id="pianoMessage" title="Record piano message" data-icon="keys"></button><button type="button" class="icon" id="talk" title="Hold to talk" data-icon="mic"></button><button type="submit" class="icon primary" id="submit" title="Send" data-icon="send"></button></form>
+</section>
+</main>
+<footer>
+<button id="startLesson" class="primary" data-icon="play">Start lesson</button>
+<button id="end" hidden>End lesson</button>
+<button id="finish" data-icon="play">Start take</button>
+<button id="cancelTake" hidden>Cancel take</button>
+<button id="feedback" class="primary" data-icon="play" hidden>Hear feedback</button>
+<div id="progress" hidden role="status"></div>
+<div class="flex"></div><select id="lessonVoice" aria-label="Lesson voice" title="Lesson voice"></select><button id="voice" class="plain" title="Spoken feedback" data-icon="sound">Voice off</button><button id="stop" class="plain" data-icon="stop" hidden>Stop sound</button>
+<button class="icon" data-icon="more" id="more" title="Practice options"></button>
+</footer>
+<div id="toast" role="status" hidden></div>
+<dialog id="panel"><div class="row"><h2 id="panelTitle"></h2><div class="flex"></div><button class="icon" data-icon="close" id="close" title="Close"></button></div><div id="body"></div></dialog>
+<template id="practiceTemplate">
+<header>
+  <div><small id="take"></small><h1></h1></div>
+  <nav><button id="compare" aria-pressed="true">Compare</button><button id="exercise" aria-pressed="false">Exercise</button></nav>
+  <button id="dismiss" aria-label="Back" title="Back">×</button>
+</header>
+<main id="chart">
+  <div id="grid"></div>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="none" stroke="#6593b9" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+  </svg>
+  <div id="cursor" hidden></div>
+  <strong></strong>
+  <section><button>Mine</button><hr><em><span></span></em></section>
+  <section><button>Target</button><hr><em><span></span></em></section>
+</main>
+<main id="drill" hidden>
+  <div class="instructions"><span id="target"></span><button id="pulse" aria-pressed="true"><i></i>Pulse</button></div>
+  <div id="score"></div>
+  <output aria-live="polite"></output>
+  <div id="keys"></div>
+  <footer><button id="play">▶︎ &nbsp; Play drill</button><button id="whole">▶︎ &nbsp; Play whole phrase</button></footer>
+</main>
+</template>
+<script src="vendor/abcjs.js"></script><script src="playback.js"></script><script src="grading.js"></script><script src="practice.js"></script><script src="live-score.js"></script><script src="design.js"></script><script src="sheet.js"></script><script src="review.js"></script><script src="app.js"></script></body></html>

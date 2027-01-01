@@ -1,0 +1,76 @@
+#reviewPage{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--light);border-radius:inherit;border:1px solid var(--line);container-type:size;overflow:hidden}
+#stage:has(#reviewPage:not([hidden])) #previewToggle{display:none}
+#reviewHeader{flex:none;min-height:44px;padding:6px 40px 0 0;margin:0 16px;gap:6px}
+#reviewTitle{font:21px Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.5px}
+#reviewListen{gap:6px}
+#reviewHeader button{white-space:nowrap;flex:none}
+#reviewLoop[aria-pressed=true]{background:var(--wash);color:var(--accent);border-color:#98bdae}
+#reviewHeader:has(#makeExercise:not([hidden])) #reviewTitle{display:none}
+#reviewHeader:has(#makeExercise:not([hidden])) .flex{order:1}
+#reviewListen{order:2}
+#reviewMusic.picking [data-bar]{cursor:crosshair}
+.reviewSelection{pointer-events:none;fill:#e6f4ee;stroke:#88bcaa;stroke-width:1}
+.reviewSelection:not(.selected){display:none}
+.reviewBar{cursor:pointer}
+.reviewBar rect{fill:#eef3ef}
+.reviewBar text{fill:#366958;font-size:12px;text-anchor:middle;font-weight:600}
+.reviewBar:hover rect,.reviewBar.selected rect{fill:var(--accent)}
+.reviewBar:hover text,.reviewBar.selected text{fill:white}
+@container (width < 450px){
+ #reviewHeader:has(#makeExercise:not([hidden])){flex-wrap:wrap}
+ #reviewHeader:has(#makeExercise:not([hidden])) button{font-size:11px;padding:4px 5px}
+}
+#reviewTransport{flex:none;margin:0 16px;min-height:26px;border-bottom:1px solid var(--line);padding-bottom:4px}
+#reviewTransport time{font-size:11px}
+#reviewAt{color:#235da8}
+#reviewSeek{min-width:0;flex:1;margin:0;height:19px;cursor:pointer;accent-color:#2768bf}
+#reviewSeek::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,#2768bf var(--played,0%),#e0e6e3 var(--played,0%));border-radius:3px}
+#reviewSeek::-webkit-slider-thumb{margin-top:-5px;width:14px;height:14px}
+#reviewScroll{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 6px}
+#reviewMusic{max-width:min(1050px,125cqh);margin:auto}
+#reviewMusic .reviewLayer,#reviewMusic .reviewHits{font-family:-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#reviewMusic .reviewNumber{fill:#839083;font-size:11px}
+#reviewKeySpeed{margin:5px 16px 0;font-size:12px;color:#425f57}
+.strikeHeading,.strikeBeat{font-size:12px;font-weight:550;fill:#50695f}
+.strikeColumn{text-anchor:middle}
+.strikeColumn.marked{cursor:pointer}
+.strikeKey{font-size:14px;fill:#52675e}
+.strikeValue{font-weight:650;fill:#183e34}
+.strikeColumn.chosen text,.strikeColumn.chosen .strikeValue{fill:#15569c;font-weight:700}
+.reviewInk,.reviewMark,#reviewNote,.cue{--mark:#265fae;--tint:#e6f0ff}
+.reviewInk.tone,.reviewMark.tone,#reviewNote.tone,.cue.tone{--mark:#156357;--tint:#e2f2ec}
+.reviewInk.pitch,.reviewMark.pitch,#reviewNote.pitch,.cue.pitch{--mark:#b3402a;--tint:#ffe9e3}
+.reviewInk,.reviewInk *{color:var(--mark);fill:currentColor}
+.reviewHot,.reviewStripe{fill:none}
+.reviewBeat .performed{fill:#519981;cursor:pointer}
+.reviewBeat .performed:hover{fill:#246bd0;opacity:1}
+.reviewBeat.now .reviewStripe{fill:#d7eaff}
+.reviewJump{pointer-events:all;cursor:pointer;fill:transparent}
+.reviewJump:hover{fill:#4287ef;fill-opacity:.13}
+.reviewNeedle{pointer-events:none;stroke:#246bd0;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.reviewRoll{cursor:pointer}
+.reviewMark{cursor:pointer;outline:none}
+.reviewMark .reviewHot{pointer-events:all}
+.reviewMark:hover .reviewHot,.reviewMark.chosen .reviewHot,.reviewMark:focus-visible .reviewHot{fill:var(--mark);opacity:.11}
+.reviewLabel{fill:var(--mark);font-size:12px;text-anchor:middle;font-weight:650}
+.reviewBadge{fill:var(--tint)}
+.reviewMark.chosen .reviewBadge{fill:var(--mark)}
+.reviewMark.chosen .reviewLabel{fill:white}
+#reviewNote{background:var(--light);box-shadow:0 -5px 10px #34393006;border-top:1px solid var(--line);margin:0;padding:9px 17px 13px;font-size:14px;line-height:1.38;max-height:44%;overflow:auto}
+#reviewNote .row{flex-wrap:wrap;gap:6px;margin-bottom:6px}
+#reviewNote b{margin-right:auto;color:var(--mark)}
+#reviewNote button{flex:none}
+#reviewNote .plain{font-size:19px;padding:0 3px;min-height:28px}
+button.clip{min-height:30px;font-size:12px;font-weight:550;padding:5px 10px;border-radius:8px;gap:5px}
+button.clip svg{width:14px;height:14px}
+button.clip.take{color:var(--accent);background:var(--wash);border-color:#cddfd6}
+button.clip.score{color:#285c9c;background:#f0f6ff;border-color:#cfdeee}
+button.clip:hover:enabled{filter:brightness(.96)}
+.cue,.reviewLinks{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0;white-space:normal}
+.cue{background:#f7f8f4;border:1px solid #e5e8de;border-radius:12px;padding:8px;min-width:0}
+.cue .moment{border:none;padding:0 4px;min-height:27px;background:transparent;flex:1;justify-content:flex-start;font-size:12px;font-weight:600;letter-spacing:-.1px;color:var(--mark);text-align:left}
+.cue .moment:hover:enabled{text-decoration:underline;background:none}
+.reviewLinks button{min-height:31px;font-size:12px;padding:7px 10px;white-space:normal;text-align:left}
+.reviewRoll{width:100%}
+.unplaced{margin:6px}
+@container (width < 500px){#reviewHeader{margin:0 10px}#reviewTitle{font-size:17px}#reviewNote{font-size:13px;padding:5px 10px}#reviewMusic{min-width:500px}button.clip{padding:4px 6px}}
