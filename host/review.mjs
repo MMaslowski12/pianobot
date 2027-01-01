@@ -1,4 +1,5 @@
 import {prompts} from './prompts.mjs'
+import {tips} from './tips.mjs'
 import fs from 'node:fs'
 import {playable} from './lesson.mjs'
 import {randomUUID,createHash} from 'node:crypto'
@@ -24,6 +25,7 @@ const schema=object({
 const {scoreId,notation,anchors,marks}=schema.properties
 export const withReview=base=>object({...base.properties,review:object({
  scoreId,notation,anchors,marks,
+ tipTopics:list({type:'string',enum:Object.keys(tips)}),
  exercise:object({title:str,play:str,from:int,to:int,notation:str,reference:int,tolerance:num,timing:{type:'boolean'},bpm:num}),
  needsDesigner:{type:'boolean'}
 })})

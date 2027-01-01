@@ -1,4 +1,5 @@
 import {prompts} from './prompts.mjs'
+import {randomTip} from './tips.mjs'
 import {listVoices} from './voice.mjs'
 import {wav} from './player.mjs'
 import {openDrill,practiseBars,reviewAudio} from './review.mjs'
@@ -140,10 +141,18 @@ async function handle(a){
     if(e.busy?.kind==='choice')e.cancel()
     s.jobs=s.jobs.filter(j=>j.kind!=='choice')
     s.messages.forEach(m=>{m.choices=[]});break
+ case 'randomTip':{
+    const tip=randomTip(db.get('tipTopics'),s.messages)
+    s.messages.push({id:randomUUID(),kind:'tip',chatId:a.chatId,ids:[],actions:[],...tip})
+    break
+ }
  case 'choice':{
     const choice=msg?.choices?.[a.index]
     if(!choice)return
-    player.stop();e.epoch++;msg.choices=[]
+    msg.choices=[]
+    if(choice.intent==='tip')return handle({type:'randomTip',chatId:msg.chatId})
+    if(choice.intent==='explain')return e.ask(choice.label,msg.ids,undefined,msg.chatId||msg.id)
+    player.stop();e.epoch++
     if(choice.intent==='back')return handle({type:'back'})
     if(choice.intent==='guide')s.drill=choice.label
     if(choice.intent!=='repeat')e.enqueue('choice',choice.label,msg.ids?.length?msg.ids:ids)
@@ -248,7 +257,7 @@ async function handle(a){
  case 'saveProfile':
     if(a.prompt&&a.prompt!==db.teaching()){atomic(db.profile,a.prompt);e.attached.delete(s.id)}
     atomic(db.student,a.student);db.put('prior',a.prior)
-    if(a.forget){db.put('memory',[]);s.observations=[];s.thread=null;s.sent=[];e.attached.delete(s.id)}
+    if(a.forget){db.put('memory',[]);db.put('tipTopics',[]);s.observations=[];s.thread=null;s.sent=[];e.attached.delete(s.id)}
     break
  case 'usage':
     e.usage();execFile('/usr/bin/du',['-sk',db.file(s.dir)],(_,out)=>send({type:'storage',kb:parseInt(out)}));return

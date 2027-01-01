@@ -61,7 +61,7 @@ main{--controls-height:50px;padding:0 28px;min-height:0;display:grid;grid-templa
 #hardware{gap:6px;overflow:auto;scrollbar-width:none}
 #hardware button{font-size:12px;min-height:30px}
 #lesson{background:var(--light);border:1px solid var(--line);border-radius:18px;min-height:0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 3px 9px #383b3006;margin-bottom:7px}
-#teacher{margin:0 18px;min-height:73px;border-bottom:1px solid #e8e8df;gap:7px}
+#teacher{flex-wrap:wrap;margin:0 18px;min-height:73px;border-bottom:1px solid #e8e8df;gap:7px}
 h1{font-size:22px;letter-spacing:-.5px}
 h2{font-size:24px}
 .voice{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:var(--wash);color:var(--accent);margin-right:2px}

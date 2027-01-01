@@ -60,6 +60,7 @@ function openChat(id){
  $('ask').focus()
 }
 $('allChats').onclick=()=>openChat()
+on('randomTip',()=>send('randomTip',{chatId:currentChat}))
 function notice(text){$('toast').hidden=false;$('toast').textContent=text;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('toast').hidden=true,6800)}
 $('toast').onclick=()=>$('toast').hidden=true
 function keybed(){
@@ -485,6 +486,7 @@ function messages(){
  const list=$('messages'),ms=state.s.messages,key=JSON.stringify([state.info?.models,!!state.design,state.draft?.id,state.draft?.opening?.length,state.speaking,!!state.record,$('feedback').hidden,ms.map(m=>[m.id,m.choices?.length,m.text?.length,m.waiting,m.started,!!m.proposal,m.review?.version,m.reviewError])])
  if(key===msgKey)return
  const scrollTop=list.scrollTop,pinned=list.scrollHeight-scrollTop-list.clientHeight<52
+ const newTip=ms.at(-1)?.kind==='tip'&&list.lastElementChild?.messageId!==ms.at(-1).id
  msgKey=key
  // Keep the conversation mounted. A new message can arrive before a later
  // question, and the streaming draft sits between the saved messages.
@@ -546,6 +548,11 @@ function messages(){
       el.append(controls)
     }
   }
+  if(m.choices?.length&&!state.record&&(review||i===ms.length-1)){
+    const options=make('div','actions')
+    m.choices.forEach((c,index)=>{if(c.intent!=='repeat')options.append(button(c.label,()=>send('choice',{id:m.id,index}),'choice'))})
+    el.append(options)
+  }
   if(m.waiting){
     const ready=make('div','ready','Take '+m.ids.join(', ')+' · Lesson ready'+variant)
     if(!state.record&&(i<ms.length-1||$('feedback').hidden||earlyLesson()))ready.append(button('Hear feedback',()=>playMessage(m)))
@@ -583,17 +590,12 @@ function messages(){
   })
   m.sources?.forEach((source,index)=>bar.append(button(source.title,()=>send('source',{id:m.id,index}),'source')))
   el.append(bar)
-  if(i===ms.length-1&&m.choices?.length&&!state.record){
-    const options=make('div','actions')
-    m.choices.forEach((c,index)=>{if(c.intent!=='repeat')options.append(button(c.label,()=>send('choice',{id:m.id,index}),'choice'))})
-    el.append(options)
-  }
  })
  if(state.draft?.text)showDraft(state.draft)
  // The message body holds playback and lesson actions. Live widgets are
  // siblings of the body and remain usable during a take.
  list.querySelectorAll('.message > div:first-child button:not(.source)').forEach(b=>b.disabled=!!state.record)
- list.scrollTop=pinned||(!state.record&&ms.at(-1)?.kind==='end')?list.scrollHeight:scrollTop
+ list.scrollTop=pinned||newTip||(!state.record&&ms.at(-1)?.kind==='end')?list.scrollHeight:scrollTop
  if(focusLesson){
   const el=[...list.children].find(el=>el.dataset.lesson===focusLesson)
   if(el){list.scrollTop+=el.getBoundingClientRect().top-list.getBoundingClientRect().top;focusLesson=null}

@@ -399,6 +399,7 @@ export async function teach(ctx,s,job) {
  if(job.reviewId&&reply.review){
    const take=takeOf(s,job.ids[0]),r=reply.review
    turn.review=saveReview(store,s,take,job,reviewSubject(s,take),r,job.startedAt)
+   if(!s.test&&!take.fixture&&r.tipTopics)store.put('tipTopics',r.tipTopics)
    job.needsDesigner=r.needsDesigner
  }
  if(background&&turn.exercisePlan?.html&&(exercise.html||exercise.htmlFile)&&!job.cancelled){
