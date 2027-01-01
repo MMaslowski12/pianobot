@@ -155,7 +155,7 @@ export async function prepare(ctx,s,job,more,model=ctx.p.model){
  if(['manual','auto'].includes(job.kind))instructions.push(prompts.Comparison)
  if(job.streamVoice)instructions.push(prompts.Streaming)
  const research=job.kind==='page'||pages.some(page=>!page.context?.sources?.length)
- instructions.push(job.reviewId?prompts['Skip research']:research?prompts.Research:prompts['Saved research'])
+ instructions.push(job.reviewId?prompts['Teaching research']:research?prompts.Research:prompts['Saved research'])
  instructions.push(prompts.Media,files.length?prompts.Movie:prompts['No movie'])
  const instruction=instructions.join('\n\n')
  const index=s.takes.filter(t=>t.ready&&(!job.rerun||job.ids.includes(t.id))).map(t=>({take:t.id,page:t.pages,exercise:t.title,duration:t.duration,notes:t.count,frames:store.p.fullVideo?t.allFrames?.length||0:0,mic:t.mic}))
